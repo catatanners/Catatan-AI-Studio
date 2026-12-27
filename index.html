@@ -257,6 +257,87 @@
       'Soft Selling Storytelling (Review Jujur)'
     ];
 
+    function createDefaultStoryCharacter(idx) {
+      const defaults = [
+        { name: 'Karakter 1', desc: '', voiceName: 'Kore', sheetImage: null },
+        { name: 'Karakter 2', desc: '', voiceName: 'Fenrir', sheetImage: null },
+        { name: 'Karakter 3', desc: '', voiceName: 'Puck', sheetImage: null }
+      ];
+      return { ...(defaults[idx] || { name: `Karakter ${idx + 1}`, desc: '', voiceName: 'Kore', sheetImage: null }) };
+    }
+
+    function createDefaultForm(key) {
+      if (key === 'story') return {
+        niche: 'Kesehatan & Keperawatan',
+        topic: '',
+        sceneCount: 4,
+        visualStyle: VISUAL_STYLES[1].id,
+        customVisualStyle: '',
+        aspectRatio: '9:16',
+        voiceName: 'Kore',
+        tone: 'Edukatif, Empatik & Mudah Dipahami',
+        characterMode: 'narrator', // 'narrator' | 'multi'
+        characterCount: 1,         // 1 | 2 | 3 (saat mode 'multi')
+        characters: [
+          createDefaultStoryCharacter(0),
+          createDefaultStoryCharacter(1),
+          createDefaultStoryCharacter(2)
+        ],
+        characterImage: null
+      };
+      if (key === 'ugc') return {
+        productName: '',
+        productBenefit: '',
+        framework: AFFILIATE_FRAMEWORKS[0],
+        withPerson: true,
+        personDesc: 'Kreator Indonesia usia 26 tahun, pakaian rapi kasual, ekspresi ramah dan natural',
+        productImage: null,
+        personImage: null,
+        sceneCount: 4,
+        visualStyle: VISUAL_STYLES[4].id,
+        customVisualStyle: '',
+        aspectRatio: '9:16',
+        voiceName: 'Puck'
+      };
+      if (key === 'object_talk') return {
+        niche: 'Kesehatan / Edukasi / Produk',
+        objectName: '',
+        personality: 'Lucu, sedikit cerewet tapi edukatif',
+        topic: '',
+        sceneCount: 4,
+        visualStyle: VISUAL_STYLES[1].id,
+        customVisualStyle: '',
+        aspectRatio: '9:16',
+        voiceName: 'Achird'
+      };
+      if (key === 'podcast') return {
+        topic: '',
+        studioSetting: 'Modern Cozy Dark Podcast Studio dengan lampu neon ungu-hangat, mikrofon Shure SM7B, meja kayu gelap, dan acoustic foam',
+        hostName: 'NersDika',
+        hostDesc: 'Pria Indonesia usia 29 tahun, rambut rapi, memakai kaos polo hitam casual, ekspresif dan ramah',
+        hostVoice: 'Fenrir',
+        guestName: 'DrSiti',
+        guestDesc: 'Wanita Indonesia usia 32 tahun, berhijab warna krem, memakai blazer kasual, tenang dan informatif',
+        guestVoice: 'Kore',
+        hostImage: null,
+        guestImage: null,
+        sceneCount: 4,
+        visualStyle: VISUAL_STYLES[0].id,
+        customVisualStyle: '',
+        aspectRatio: '16:9',
+        tone: 'Obrolan santai tapi berbobot, saling menimpali secara natural'
+      };
+      if (key === 'char_sheet') return {
+        name: '',
+        description: '',
+        visualStyle: VISUAL_STYLES[1].id,
+        customVisualStyle: '',
+        isGenerating: false,
+        generatedPrompt: ''
+      };
+      return {};
+    }
+
     // =========================================================================
     // 4. APPLICATION STATE
     // =========================================================================
@@ -278,67 +359,11 @@
       history: [],    // Riwayat Produksi dari Supabase (studio_projects)
 
       // Form States
-      storyForm: {
-        niche: 'Kesehatan & Keperawatan',
-        topic: '',
-        sceneCount: 4,
-        visualStyle: VISUAL_STYLES[1].id,
-        customVisualStyle: '',
-        aspectRatio: '9:16',
-        voiceName: 'Kore',
-        tone: 'Edukatif, Empatik & Mudah Dipahami',
-        characterImage: null
-      },
-      ugcForm: {
-        productName: '',
-        productBenefit: '',
-        framework: AFFILIATE_FRAMEWORKS[0],
-        withPerson: true,
-        personDesc: 'Kreator Indonesia usia 26 tahun, pakaian rapi kasual, ekspresi ramah dan natural',
-        productImage: null,
-        personImage: null,
-        sceneCount: 4,
-        visualStyle: VISUAL_STYLES[4].id,
-        customVisualStyle: '',
-        aspectRatio: '9:16',
-        voiceName: 'Puck'
-      },
-      objectForm: {
-        niche: 'Kesehatan / Edukasi / Produk',
-        objectName: '',
-        personality: 'Lucu, sedikit cerewet tapi edukatif',
-        topic: '',
-        sceneCount: 4,
-        visualStyle: VISUAL_STYLES[1].id,
-        customVisualStyle: '',
-        aspectRatio: '9:16',
-        voiceName: 'Achird'
-      },
-      podcastForm: {
-        topic: '',
-        studioSetting: 'Modern Cozy Dark Podcast Studio dengan lampu neon ungu-hangat, mikrofon Shure SM7B, meja kayu gelap, dan acoustic foam',
-        hostName: 'NersDika',
-        hostDesc: 'Pria Indonesia usia 29 tahun, rambut rapi, memakai kaos polo hitam casual, ekspresif dan ramah',
-        hostVoice: 'Fenrir',
-        guestName: 'DrSiti',
-        guestDesc: 'Wanita Indonesia usia 32 tahun, berhijab warna krem, memakai blazer kasual, tenang dan informatif',
-        guestVoice: 'Kore',
-        hostImage: null,
-        guestImage: null,
-        sceneCount: 4,
-        visualStyle: VISUAL_STYLES[0].id,
-        customVisualStyle: '',
-        aspectRatio: '16:9',
-        tone: 'Obrolan santai tapi berbobot, saling menimpali secara natural'
-      },
-      charSheetForm: {
-        name: '',
-        description: '',
-        visualStyle: VISUAL_STYLES[1].id,
-        customVisualStyle: '',
-        isGenerating: false,
-        generatedPrompt: ''
-      },
+      storyForm: createDefaultForm('story'),
+      ugcForm: createDefaultForm('ugc'),
+      objectForm: createDefaultForm('object_talk'),
+      podcastForm: createDefaultForm('podcast'),
+      charSheetForm: createDefaultForm('char_sheet'),
       voiceStudio: {
         mode: 'single',
         genderFilter: 'Semua', // 'Semua' | 'Cewek' | 'Cowok'
@@ -416,6 +441,12 @@
       document.body.removeChild(ta);
     }
 
+    function clampPromptLength(str, maxLen = 1000) {
+      const cleaned = String(str || '').replace(/\s+/g, ' ').trim();
+      if (cleaned.length <= maxLen) return cleaned;
+      return cleaned.slice(0, maxLen - 3).replace(/\s+\S*$/, '') + '...';
+    }
+
     function applyBackground() {
       const bgLayer = document.getElementById('bg-image-layer');
       const overlayLayer = document.getElementById('bg-overlay-layer');
@@ -428,6 +459,26 @@
     function getEffectiveStyle(form) {
       if (form.visualStyle === 'custom') return form.customVisualStyle.trim() || 'Cinematic High-Detail 8K Visual';
       return form.visualStyle;
+    }
+
+    function resetPanel(panelKey) {
+      if (panelKey === 'story') {
+        state.storyForm = createDefaultForm('story');
+        state.results.story = null;
+      } else if (panelKey === 'ugc') {
+        state.ugcForm = createDefaultForm('ugc');
+        state.results.ugc = null;
+      } else if (panelKey === 'object_talk') {
+        state.objectForm = createDefaultForm('object_talk');
+        state.results.object_talk = null;
+      } else if (panelKey === 'podcast') {
+        state.podcastForm = createDefaultForm('podcast');
+        state.results.podcast = null;
+      } else if (panelKey === 'char_sheet') {
+        state.charSheetForm = createDefaultForm('char_sheet');
+      }
+      render();
+      showToast('Panel dibersihkan. Siap membuat proyek baru!', 'info');
     }
 
     function base64ToUint8Array(base64) {
@@ -519,7 +570,6 @@
       throw lastError || new Error('Gagal terhubung ke layanan AI.');
     }
 
-    // Ekstrak sample rate dari mimeType audio TTS (default 24000 Hz)
     function extractSampleRate(mimeType) {
       const match = String(mimeType || '').match(/rate=(\d+)/i);
       return match ? parseInt(match[1], 10) : 24000;
@@ -611,6 +661,9 @@
       const cleanForm = {
         ...formSnapshot,
         characterImage: null,
+        characters: Array.isArray(formSnapshot.characters)
+          ? formSnapshot.characters.map(c => ({ ...c, sheetImage: null }))
+          : undefined,
         productImage: null,
         personImage: null,
         hostImage: null,
@@ -725,7 +778,7 @@
     }
 
     // =========================================================================
-    // 9. AI GENERATORS (STORYBOARD, POLISH, MASTER PROMPT CHAR SHEET, TTS)
+    // 9. AI GENERATORS (MAX 1000 CHAR PRECISION FORMULA FOR T2I & T2V/I2V)
     // =========================================================================
     async function generateStoryboard(moduleKey) {
       if (state.isGeneratingStoryboard) return;
@@ -733,38 +786,74 @@
       let form, systemInstruction, userPrompt;
       const parts = [];
 
+      const MASTER_FORMULA_NOTE = `
+BATAS PANJANG & KUALITAS PROMPT (WAJIB DIPATUHI):
+- Setiap "t2i_prompt" (Bahasa Inggris) WAJIB sangat detail, kaya tekstur, optik kamera, pencahayaan, dan komposisi — target 650–950 karakter, MAKSIMAL 1000 karakter.
+- Setiap "t2v_prompt" (Bahasa Inggris) WAJIB sangat detail untuk Veo 3 / Kling / Runway / Sora — target 700–960 karakter, MAKSIMAL 1000 karakter.
+- Gunakan kalimat deskriptif yang padat, konkret, dan visual (bukan kata-kata klise kosong). Jangan gunakan bullet points atau baris baru di dalam t2i_prompt maupun t2v_prompt.`;
+
       if (moduleKey === 'story') {
         form = state.storyForm;
         if (!form.topic.trim()) return showToast('Masukkan topik atau ide cerita terlebih dahulu!', 'error');
         const style = getEffectiveStyle(form);
-        const charLockRule = form.characterImage?.base64
-          ? `WAJIB ANALISIS GAMBAR REFERENSI / CHARACTER SHEET YANG DILAMPIRKAN! Ekstrak seluruh ciri fisik permanen karakter ke dalam field "consistency_lock" (Bahasa Inggris) dan ULANGI deskripsi karakter yang SAMA PERSIS di setiap t2i_prompt dari Scene 1 hingga Scene ${form.sceneCount}.`
-          : `WAJIB buat "consistency_lock" (Bahasa Inggris) berisi deskripsi permanen karakter utama (usia, ras Indonesia, gaya rambut, pakaian spesifik, palet warna lingkungan) dan ULANGI secara IDENTIK di setiap t2i_prompt dari Scene 1 hingga Scene ${form.sceneCount}.`;
 
-        systemInstruction = `Kamu adalah Sutradara Konten AI, Copywriter Viral, dan Prompt Engineer untuk Catatan AI Studio.
-TUGAS: Buat storyboard produksi video pendek yang sangat detail, KONSISTEN ANTAR SCENE, untuk niche "${form.niche}".
+        const isMultiMode = form.characterMode === 'multi';
+        const activeChars = isMultiMode
+          ? (form.characters || []).slice(0, Number(form.characterCount) || 1)
+          : [];
+
+        const charLockRule = isMultiMode
+          ? `CERITA MULTI-KARAKTER (${activeChars.length} KARAKTER):\n` +
+            activeChars.map((c, idx) => `- Karakter ${idx + 1}: "${c.name || `Karakter ${idx + 1}`}" | Deskripsi: ${c.desc || 'Sesuaikan dengan cerita & gambar referensi'} | Voice: ${c.voiceName || 'Kore'}`).join('\n') +
+            `\nWAJIB ekstrak dan kunci ciri fisik permanen SEMUA karakter (wajah, usia, rambut/hijab, pakaian spesifik, warna, aksesori) ke "consistency_lock" (Bahasa Inggris) dan ULANGI identik di setiap t2i_prompt saat karakter muncul.`
+          : `MODE NARATOR SAJA (SINGLE NARATOR): Fokus pada visual storytelling b-roll/subjek yang kuat. Kunci gaya visual, palet warna, dan nuansa lingkungan di "consistency_lock" dari Scene 1 hingga Scene ${form.sceneCount}.`;
+
+        const voRule = isMultiMode && activeChars.length > 1
+          ? `FORMAT narration_vo WAJIB berupa dialog jelas memakai nama karakter persis seperti ini di setiap baris:\n${activeChars.map(c => `${c.name || 'Karakter'}: [Dialog natural Bahasa Indonesia]`).join('\n')}`
+          : `Bahasa Narasi (VO): Bahasa Indonesia natural, enak diucapkan TTS (hindari singkatan aneh, gunakan koma/titik agar jeda napas natural).`;
+
+        systemInstruction = `Kamu adalah Sutradara Film Pendek AI & Senior Prompt Engineer untuk Catatan AI Studio.
+TUGAS: Buat storyboard produksi video pendek sinematik untuk niche "${form.niche}".
 ATURAN KONSISTENSI: ${charLockRule}
-ATURAN CERITA: Scene 1 WAJIB HOOK kuat 3 detik pertama. Scene tengah alur padat. Scene terakhir kesimpulan + CTA. Bahasa VO Indonesia natural untuk TTS.
-ATURAN T2I (BAHASA INGGRIS): [Style: ${style}] + [Locked Character Identity & Exact Pose] + [Consistent Environment] + [Camera Shot & Lens] + [Cinematic Lighting] + [Aspect Ratio: ${form.aspectRatio}] + [Negative Prompt: no text, no watermark, no blurry, no deformed hands, no split screen].
-ATURAN T2V (BAHASA INGGRIS): [Specific Camera Movement] + [Subject Action & Facial Expression] + [Environment Motion] + [Smooth cinematic motion, strict continuity].`;
+ATURAN CERITA: Scene 1 WAJIB HOOK visual & emosi 3 detik pertama. Scene tengah alur padat. Scene terakhir kesimpulan + CTA. ${voRule}
+${MASTER_FORMULA_NOTE}
+
+FORMULA WAJIB t2i_prompt (Bahasa Inggris, 650–950 karakter):
+[Visual Style: ${style}] + [Exact Subject / Locked Character Identity, Age, Outfit, Pose & Micro-Expression] + [Foreground, Midground & Consistent Background Architecture/Props] + [Camera Shot Type, Angle, Lens Focal Length & Aperture e.g. 35mm f/1.8 shallow DOF] + [Key Light, Rim Light, Volumetric/Practical Lighting & Color Grading] + [Texture & Material Realism] + [Aspect Ratio: ${form.aspectRatio}] + [No text, no watermark, no blurry, no deformed hands, no split screen].
+
+FORMULA WAJIB t2v_prompt (Bahasa Inggris, 700–960 karakter):
+[Duration & Style: 5-second continuous cinematic shot, ${style}] + [Camera Movement: exact gimbal/dolly/handheld/orbit speed & direction] + [Subject Action Timeline: 0-2s opening motion, 2-4s main action/gesture/eye contact/lip movement, 4-5s hold or emotional shift] + [Secondary Physics & Environment Motion: cloth/hair sway, floating dust, light shift, background depth parallax] + [Lighting Continuity & Focus Pull] + [Audio/Ambience Hint] + [Strict temporal stability, identical face/outfit, no morphing, no flicker].`;
 
         userPrompt = `Buat storyboard sebanyak TEPAT ${form.sceneCount} scene.\nNiche: ${form.niche}\nTopik: ${form.topic}\nVisual Style: ${style}\nRasio: ${form.aspectRatio}\nTone: ${form.tone}`;
         parts.push({ text: userPrompt });
-        if (form.characterImage?.base64) parts.push({ inlineData: { mimeType: form.characterImage.mimeType, data: form.characterImage.base64 } });
+        if (isMultiMode) {
+          activeChars.forEach(c => {
+            if (c.sheetImage?.base64) {
+              parts.push({ inlineData: { mimeType: c.sheetImage.mimeType, data: c.sheetImage.base64 } });
+            }
+          });
+        } else if (form.characterImage?.base64) {
+          parts.push({ inlineData: { mimeType: form.characterImage.mimeType, data: form.characterImage.base64 } });
+        }
 
       } else if (moduleKey === 'ugc') {
         form = state.ugcForm;
         if (!form.productName.trim()) return showToast('Masukkan nama produk terlebih dahulu!', 'error');
         const style = getEffectiveStyle(form);
         const personRule = form.withPerson
-          ? `WAJIB menampilkan model (${form.personDesc || 'kreator Indonesia natural'}) berinteraksi dengan produk. Kunci ciri wajah & pakaiannya secara konsisten di semua scene.`
-          : `TANPA ORANG: Fokus shot produk sinematik, detail tekstur, dan suasana estetik konsisten.`;
+          ? `WAJIB menampilkan model (${form.personDesc || 'kreator Indonesia natural'}) berinteraksi dengan produk. Kunci ciri wajah, ekspresi, dan pakaiannya secara konsisten di semua scene.`
+          : `TANPA ORANG: Fokus hero shot produk sinematik, detail tekstur/kemasan, dan suasana estetik konsisten.`;
 
-        systemInstruction = `Kamu adalah Creative Director Iklan Affiliate & UGC.
-TUGAS: Buat storyboard iklan promosi konversi tinggi framework "${form.framework}" dengan KONSISTENSI VISUAL 100% ANTAR SCENE.
-ATURAN: ${personRule} Isi "consistency_lock" (Bahasa Inggris) berisi detail permanen produk + model + ruangan, ulangi di setiap t2i_prompt. Narasi VO Bahasa Indonesia santai ala review jujur & CTA keranjang kuning.
-ATURAN T2I (BAHASA INGGRIS): [Style: ${style}] + [Locked Product & Model] + [Authentic Lighting] + [Camera Framing] + [Aspect Ratio: ${form.aspectRatio}] + [Negative Prompt: no garbled text, no distorted logo, no extra fingers, no watermark].
-ATURAN T2V (BAHASA INGGRIS): Gerakan kamera iklan/UGC natural + aksi produk/model dengan kontinuitas tinggi.`;
+        systemInstruction = `Kamu adalah Creative Director Iklan Affiliate & UGC High-Converting.
+TUGAS: Buat storyboard iklan promosi dengan framework "${form.framework}" dan konsistensi visual 100% antar scene.
+ATURAN: ${personRule} Isi "consistency_lock" (Bahasa Inggris) berisi detail permanen produk (bentuk, warna, bahan kemasan) + model + ruangan. Narasi VO Bahasa Indonesia santai ala review jujur & CTA keranjang kuning.
+${MASTER_FORMULA_NOTE}
+
+FORMULA WAJIB t2i_prompt (Bahasa Inggris, 650–950 karakter):
+[Style: ${style}] + [Exact Locked Product Packaging, Color, Material & Placement] + [Locked Model Identity, Outfit & Natural Hand Grip / Interaction] + [Relatable Real-Life Setting & Depth Props] + [Camera Shot, Lens e.g. 24mm/50mm commercial framing, Natural Smartphone/Studio Window Light] + [Skin/Fabric/Packaging Micro-Texture] + [Aspect Ratio: ${form.aspectRatio}] + [No garbled text, no distorted logo, no extra fingers, no watermark].
+
+FORMULA WAJIB t2v_prompt (Bahasa Inggris, 700–960 karakter):
+[Duration & Vibe: 5-second authentic high-converting UGC/commercial clip, ${style}] + [Camera Motion: natural handheld subtle sway, quick hook push-in, or smooth macro pan across product] + [Action Beat: 0-2s attention hook & product presentation, 2-4s tactile demo/texture showcase/natural facial enthusiasm, 4-5s confident hold toward camera] + [Physics: realistic hand-product contact, subtle fabric/liquid/light reflections] + [Consistent Exposure & White Balance] + [Strict product shape & logo consistency, no warping, no extra fingers].`;
 
         userPrompt = `Buat storyboard Affiliate/UGC TEPAT ${form.sceneCount} scene.\nProduk: ${form.productName}\nKeunggulan: ${form.productBenefit}\nFramework: ${form.framework}\nMode Orang: ${form.withPerson ? 'Dengan Orang' : 'Tanpa Orang'}\nStyle: ${style}\nRasio: ${form.aspectRatio}`;
         parts.push({ text: userPrompt });
@@ -776,10 +865,15 @@ ATURAN T2V (BAHASA INGGRIS): Gerakan kamera iklan/UGC natural + aksi produk/mode
         if (!form.objectName.trim() || !form.topic.trim()) return showToast('Isi Nama Objek dan Topik Obrolan!', 'error');
         const style = getEffectiveStyle(form);
 
-        systemInstruction = `Kamu adalah Kreator Video Viral spesialis "Object Talk" (benda/organ/produk yang hidup dan berbicara langsung ke kamera).
-ATURAN: Buat "consistency_lock" (Bahasa Inggris) mengunci desain karakter "${form.objectName}" & latar belakangnya, ulangi identik di setiap t2i_prompt. Sudut pandang orang pertama ("Aku") dengan kepribadian "${form.personality}". Scene 1 langsung Hook nyeleneh.
-ATURAN T2I (BAHASA INGGRIS): Karakter antropomorfik "${form.objectName}" ekspresif, gaya "${style}", [Aspect Ratio: ${form.aspectRatio}], [Negative Prompt: no text, no watermark, no uncanny distortion, no split screen].
-ATURAN T2V (BAHASA INGGRIS): Lip-sync berbicara ke kamera, kedipan mata, gerakan memantul hidup, kamera dinamis.`;
+        systemInstruction = `Kamu adalah Kreator Video Viral spesialis "Object Talk" (benda/organ/produk antropomorfik yang hidup dan berbicara ke kamera).
+ATURAN: Buat "consistency_lock" (Bahasa Inggris) mengunci desain karakter "${form.objectName}" (siluet, warna, tekstur, mata/mulut) & latar belakang tetap. Sudut pandang "Aku" dengan kepribadian "${form.personality}". Scene 1 langsung Hook nyeleneh.
+${MASTER_FORMULA_NOTE}
+
+FORMULA WAJIB t2i_prompt (Bahasa Inggris, 650–950 karakter):
+[Style: ${style}] + [Locked Anthropomorphic Character Design of "${form.objectName}": exact surface texture, colors, oversized expressive eyes, eyebrows, animated mouth shape, small arms/legs if fitting] + [Exact Emotional Pose & Framing] + [Contextual Macro Background & Shallow Depth of Field] + [Key Light, Colored Rim Light & Gloss/Subsurface Scattering] + [Aspect Ratio: ${form.aspectRatio}] + [No text, no watermark, no uncanny distortion, no split screen].
+
+FORMULA WAJIB t2v_prompt (Bahasa Inggris, 700–960 karakter):
+[Duration & Style: 5-second expressive talking-character animation, ${style}] + [Camera Movement: crisp close-up with lively micro push-in or punchy zoom on comedic beat] + [Performance & Lip-Sync Timeline: 0-2s wide-eyed reaction & opening lip-sync speaking directly to lens, 2-4s exaggerated eyebrow/cheek/body bounce gesturing with attitude matching "${form.personality}", 4-5s blinking settle & smirk] + [Secondary Motion: glossy specular highlights, subtle micro-particles, natural background bokeh drift] + [Consistent character proportions, smooth 24fps animation, no morphing, no flicker].`;
 
         userPrompt = `Buat storyboard Object Talk TEPAT ${form.sceneCount} scene.\nNiche: ${form.niche}\nObjek: ${form.objectName}\nKepribadian: ${form.personality}\nTopik: ${form.topic}\nStyle: ${style}\nRasio: ${form.aspectRatio}`;
         parts.push({ text: userPrompt });
@@ -791,14 +885,19 @@ ATURAN T2V (BAHASA INGGRIS): Lip-sync berbicara ke kamera, kedipan mata, gerakan
         const hName = form.hostName.trim() || 'Host';
         const gName = form.guestName.trim() || 'Guest';
 
-        systemInstruction = `Kamu adalah Sutradara Video Podcast Profesional.
-TUGAS: Buat storyboard podcast 2 orang antara "${hName}" (Host) dan "${gName}" (Narasumber) dengan KONSISTENSI 100% ANTAR SCENE.
+        systemInstruction = `Kamu adalah Sutradara Video Podcast Broadcast Kelas Studio.
+TUGAS: Buat storyboard podcast 2 orang antara "${hName}" (Host) dan "${gName}" (Narasumber) dengan konsistensi 100% antar scene.
 ATURAN:
 1. Isi "consistency_lock" (Bahasa Inggris) mengunci identitas Host (${hName}: ${form.hostDesc}), Guest (${gName}: ${form.guestDesc}), dan studio (${form.studioSetting}).
-2. Ulangi deskripsi studio & karakter di setiap t2i_prompt, variasikan sudut kamera podcast (Wide Two-Shot, Over-the-Shoulder, Close-up Host, Close-up Guest).
+2. Ulangi deskripsi studio & karakter identik di setiap t2i_prompt, variasikan sudut kamera broadcast (Wide Two-Shot, Over-the-Shoulder, Close-up Host, Close-up Guest).
 3. FORMAT narration_vo WAJIB Multi-Speaker:\n${hName}: [Kalimat Host]\n${gName}: [Kalimat Narasumber]
-ATURAN T2I (BAHASA INGGRIS): [Style: ${style}] + [Podcast Camera Angle] + [Locked Characters & Broadcast Microphones] + [Aspect Ratio: ${form.aspectRatio}] + [Negative Prompt: no text, no watermark, no deformed hands, no split screen].
-ATURAN T2V (BAHASA INGGRIS): Lip-sync percakapan natural, gestur tangan, kamera broadcast super halus.`;
+${MASTER_FORMULA_NOTE}
+
+FORMULA WAJIB t2i_prompt (Bahasa Inggris, 650–950 karakter):
+[Style: ${style}] + [Broadcast Podcast Camera Angle: Wide Two-Shot / OTS / Medium Close-Up] + [Locked Identities, Outfits, Seated Posture & Hand Gestures of ${hName} and/or ${gName}] + [Locked Studio Set: dark wooden table, Shure SM7B microphones on boom arms, headphones/glasses, acoustic foam wall, practical warm/neon accent lamps] + [Cinema Lens 35mm/50mm f/1.8, Natural Skin Texture, Key/Fill/Rim Studio Lighting] + [Aspect Ratio: ${form.aspectRatio}] + [No text, no watermark, no deformed hands, no split screen].
+
+FORMULA WAJIB t2v_prompt (Bahasa Inggris, 700–960 karakter):
+[Duration & Style: 5-second multi-cam broadcast podcast video, ${style}] + [Camera Movement: locked cinema tripod with ultra-subtle slow push-in, zero shaky cam] + [Conversation Action Timeline: speaker delivers dialogue with authentic lip-sync, eye contact, blinking, and natural hand gestures near the boom microphone; listener reacts with subtle head nods and attentive posture] + [Environment Continuity: soft practical background LED glow, crisp depth of field bokeh, steady studio key/rim lighting] + [Natural room-tone realism] + [Strict facial identity, microphone placement & clothing consistency, no warping].`;
 
         userPrompt = `Buat storyboard Podcast TEPAT ${form.sceneCount} scene.\nTopik: ${form.topic}\nHost: ${hName}\nGuest: ${gName}\nStudio: ${form.studioSetting}\nTone: ${form.tone}\nStyle: ${style}\nRasio: ${form.aspectRatio}`;
         parts.push({ text: userPrompt });
@@ -808,7 +907,7 @@ ATURAN T2V (BAHASA INGGRIS): Lip-sync percakapan natural, gestur tangan, kamera 
 
       state.isGeneratingStoryboard = true;
       render();
-      showToast('Meracik Storyboard, Prompt T2I/T2V & Narasi VO...', 'info');
+      showToast('Meracik Storyboard & Prompt Presisi (maks. 1000 karakter)...', 'info');
 
       try {
         const payload = {
@@ -849,15 +948,34 @@ ATURAN T2V (BAHASA INGGRIS): Lip-sync percakapan natural, gestur tangan, kamera 
         if (!rawText) throw new Error('Respon kosong dari Gemini API.');
 
         const parsed = JSON.parse(rawText);
+        if (Array.isArray(parsed.scenes)) {
+          parsed.scenes = parsed.scenes.map(sc => ({
+            ...sc,
+            t2i_prompt: clampPromptLength(sc.t2i_prompt, 1000),
+            t2v_prompt: clampPromptLength(sc.t2v_prompt, 1000)
+          }));
+        }
         parsed.aspectRatio = form.aspectRatio;
         parsed.voiceName = form.voiceName || form.hostVoice || 'Kore';
         parsed.visualStyle = getEffectiveStyle(form);
+
         if (moduleKey === 'podcast') {
           parsed.isMultiSpeaker = true;
           parsed.hostName = form.hostName.trim() || 'Host';
           parsed.guestName = form.guestName.trim() || 'Guest';
           parsed.hostVoice = form.hostVoice || 'Fenrir';
           parsed.guestVoice = form.guestVoice || 'Kore';
+        } else if (moduleKey === 'story' && form.characterMode === 'multi') {
+          const activeChars = (form.characters || []).slice(0, Number(form.characterCount) || 1);
+          if (activeChars.length >= 2) {
+            parsed.isMultiSpeaker = true;
+            parsed.hostName = activeChars[0].name || 'Karakter 1';
+            parsed.guestName = activeChars[1].name || 'Karakter 2';
+            parsed.hostVoice = activeChars[0].voiceName || 'Kore';
+            parsed.guestVoice = activeChars[1].voiceName || 'Fenrir';
+          } else if (activeChars.length === 1) {
+            parsed.voiceName = activeChars[0].voiceName || form.voiceName || 'Kore';
+          }
         }
 
         state.results[moduleKey] = parsed;
@@ -882,7 +1000,12 @@ ATURAN T2V (BAHASA INGGRIS): Lip-sync percakapan natural, gestur tangan, kamera 
       showToast(`Memoles ulang Scene #${sc.scene_number}...`, 'info');
 
       try {
-        const prompt = `Poles ulang Scene #${sc.scene_number} berikut agar lebih sinematik, detail, dan engaging, TANPA mengubah Consistency Lock:\nConsistency Lock: ${result.consistency_lock || '-'}\nVisual Style: ${result.visualStyle || '-'}\nAspect Ratio: ${result.aspectRatio || '9:16'}\nScene Lama: ${JSON.stringify(sc)}${result.isMultiSpeaker ? `\nWAJIB pertahankan format dialog "${result.hostName}: ..." dan "${result.guestName}: ..."` : ''}`;
+        const prompt = `Poles ulang Scene #${sc.scene_number} berikut agar lebih sinematik, detail, presisi untuk AI Video (Veo/Kling/Runway/Sora) dan AI Image, TANPA mengubah Consistency Lock.
+ATURAN PANJANG WAJIB: t2i_prompt 650–950 karakter (MAKSIMAL 1000 karakter). t2v_prompt 700–960 karakter (MAKSIMAL 1000 karakter), sertakan camera movement, timeline aksi 0-2s / 2-4s / 4-5s, fisika sekunder, dan konsistensi pencahayaan.
+Consistency Lock: ${result.consistency_lock || '-'}
+Visual Style: ${result.visualStyle || '-'}
+Aspect Ratio: ${result.aspectRatio || '9:16'}
+Scene Lama: ${JSON.stringify(sc)}${result.isMultiSpeaker ? `\nWAJIB pertahankan format dialog "${result.hostName}: ..." dan "${result.guestName}: ..."` : ''}`;
 
         const payload = {
           contents: [{ role: 'user', parts: [{ text: prompt }] }],
@@ -906,6 +1029,8 @@ ATURAN T2V (BAHASA INGGRIS): Lip-sync percakapan natural, gestur tangan, kamera 
         const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
         if (!rawText) throw new Error('Respon kosong.');
         const updated = JSON.parse(rawText);
+        updated.t2i_prompt = clampPromptLength(updated.t2i_prompt, 1000);
+        updated.t2v_prompt = clampPromptLength(updated.t2v_prompt, 1000);
 
         Object.assign(sc, updated);
         showToast(`Scene #${sc.scene_number} berhasil dipoles ulang!`);
@@ -927,27 +1052,30 @@ ATURAN T2V (BAHASA INGGRIS): Lip-sync percakapan natural, gestur tangan, kamera 
       const style = getEffectiveStyle(f);
       f.isGenerating = true;
       render();
-      showToast('Meracik Master Prompt Sheet Karakter 16:9...', 'info');
+      showToast('Meracik Master Prompt Sheet Karakter 16:9 (maks. 1000 karakter)...', 'info');
 
       try {
-        const promptReq = `Buat 1 Master Prompt Text-to-Image (WAJIB BAHASA INGGRIS, siap salin ke Midjourney/ImageFX/Whisk/Grok/Flux) untuk membuat Character Turnaround Reference Sheet yang sangat detail.
+        const promptReq = `Buat 1 Master Prompt Text-to-Image (WAJIB BAHASA INGGRIS, target 650–950 karakter, MAKSIMAL 1000 karakter, siap salin ke Midjourney/ImageFX/Whisk/Grok/Flux) untuk membuat Character Turnaround Reference Sheet yang sangat detail.
 Nama Karakter: ${f.name || 'Original Character'}
 Detail Fisik & Pakaian: ${f.description || 'Original character'}
 Visual Style: ${style}
 
 SYARAT WAJIB DALAM PROMPT:
-- Rasio horizontal Landscape 16:9.
-- Pure crisp solid white seamless background (#FFFFFF, zero shadows on backdrop).
-- Menampilkan full-body turnaround: Front View, 3/4 View, Side Profile View, Back View dengan pakaian & proporsi 100% konsisten.
-- Di sisi kanan menampilkan 4 close-up ekspresi wajah: Happy Smiling, Serious Focused, Surprised, dan Talking/Explaining.
-- Sertakan Negative Prompt di akhir: [Negative Prompt: no text, no labels, no watermark, no messy background, no deformed hands].
-Balas HANYA teks Master Prompt finalnya saja tanpa penjelasan tambahan.`;
+- Horizontal Landscape 16:9 composition, pure crisp solid white seamless background (#FFFFFF, zero backdrop shadows).
+- Left-to-center: full-body turnaround showing Front View, 3/4 View, Side Profile View, Back View with identical proportions, face, hair, colors, and outfit details.
+- Right side: 4 close-up facial expressions (Happy Smiling, Serious Focused, Surprised, Talking/Explaining).
+- Sharp studio lighting, rich clothing & skin/material texture.
+- End with: [No text, no labels, no watermark, no messy background, no deformed hands].
+Balas HANYA teks Master Prompt finalnya saja (1 paragraf padat, <= 1000 karakter).`;
 
         const data = await callGeminiAPI(TEXT_MODEL, {
           contents: [{ role: 'user', parts: [{ text: promptReq }] }]
         });
         const generated = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-        f.generatedPrompt = generated || `Professional character design turnaround reference sheet of ${f.name || 'the character'}, ${f.description}, style: ${style}, horizontal landscape 16:9 composition on a pure crisp solid white seamless background #FFFFFF, full-body front view, 3/4 view, side view, back view, plus 4 close-up facial expressions on the right, ultra-sharp studio details, identical outfit and face across all views. [Negative Prompt: no text, no labels, no watermark, no messy background, no deformed hands]`;
+        f.generatedPrompt = clampPromptLength(
+          generated || `Professional character design turnaround reference sheet of ${f.name || 'the character'}, ${f.description}, style: ${style}, horizontal landscape 16:9 composition on a pure crisp solid white seamless background #FFFFFF, full-body front view, 3/4 view, side profile view, back view with identical outfit and face, plus 4 close-up facial expressions on the right (happy smiling, serious focused, surprised, talking), ultra-sharp studio lighting and material texture. [No text, no labels, no watermark, no messy background, no deformed hands]`,
+          1000
+        );
         showToast('Master Prompt Sheet Karakter siap disalin!');
       } catch (err) {
         showToast('Gagal meracik prompt sheet: ' + err.message, 'error');
@@ -1013,7 +1141,6 @@ ${cleanedText}`;
       return URL.createObjectURL(wavBlob);
     }
 
-    // Preview contoh suara (GRATIS 0 KREDIT + Cache lokal agar instan saat diputar ulang)
     let activePreviewAudioEl = null;
     async function previewVoiceSample(voiceName) {
       if (!voiceName || state.previewingVoice) return;
@@ -1069,7 +1196,7 @@ ${cleanedText}`;
       showToast(`Membuat audio natural Scene #${sc.scene_number}...`, 'info');
 
       try {
-        const isPodcastMulti = moduleKey === 'podcast' && result.isMultiSpeaker;
+        const isMultiVoice = (moduleKey === 'podcast' || moduleKey === 'story') && result.isMultiSpeaker;
         const defaultEmotion = moduleKey === 'ugc'
           ? VOICE_EMOTIONS[2].id
           : moduleKey === 'object_talk'
@@ -1083,7 +1210,7 @@ ${cleanedText}`;
           voiceName: result.voiceName || 'Kore',
           emotion: defaultEmotion,
           tempo: VOICE_TEMPOS[1].id,
-          isMulti: isPodcastMulti,
+          isMulti: isMultiVoice,
           speaker1: result.hostName || 'Host',
           voice1: result.hostVoice || 'Fenrir',
           speaker2: result.guestName || 'Guest',
@@ -1129,8 +1256,7 @@ ${cleanedText}`;
       }
     }
 
-    // Kompres gambar referensi (max 1024px) agar tidak melebihi batas ukuran request Vercel
-    function handleImageUpload(file, formKey, targetField, labelText = 'Gambar') {
+    function compressAndSaveImage(file, onDone, labelText = 'Gambar') {
       if (!file || !file.type.startsWith('image/')) return showToast('Harap pilih file gambar (JPG/PNG/WebP)', 'error');
       const reader = new FileReader();
       reader.onload = (e) => {
@@ -1149,18 +1275,18 @@ ${cleanedText}`;
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, w, h);
           const compressedUrl = canvas.toDataURL('image/jpeg', 0.85);
-          state[formKey][targetField] = {
+          onDone({
             base64: compressedUrl.split(',')[1],
             mimeType: 'image/jpeg',
             previewUrl: compressedUrl,
             name: file.name
-          };
+          });
           render();
           showToast(`${labelText} berhasil dimuat!`);
         };
         img.onerror = () => {
           const dataUrl = e.target.result;
-          state[formKey][targetField] = { base64: dataUrl.split(',')[1], mimeType: file.type, previewUrl: dataUrl, name: file.name };
+          onDone({ base64: dataUrl.split(',')[1], mimeType: file.type, previewUrl: dataUrl, name: file.name });
           render();
           showToast(`${labelText} berhasil dimuat!`);
         };
@@ -1169,7 +1295,10 @@ ${cleanedText}`;
       reader.readAsDataURL(file);
     }
 
-    // Helper UI: Dropdown Pilihan Suara + Detail Cowok/Cewek + Tombol Play Preview
+    function handleImageUpload(file, formKey, targetField, labelText = 'Gambar') {
+      compressAndSaveImage(file, (imgObj) => { state[formKey][targetField] = imgObj; }, labelText);
+    }
+
     function renderVoicePicker({ selectId, selectedVoice, genderFilter = 'Semua', compact = false }) {
       const list = genderFilter === 'Semua'
         ? GOOGLE_VOICES
@@ -1207,6 +1336,21 @@ ${cleanedText}`;
       `;
     }
 
+    function renderPanelHeader(badgeText, badgeClass, title, panelKey) {
+      return `
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-[0.2em] ${badgeClass}">${badgeText}</span>
+            <h2 class="font-display text-xl font-extrabold text-white">${title}</h2>
+          </div>
+          <button type="button" data-reset-panel="${panelKey}" title="Bersihkan form & hasil" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-red-500/20 border border-white/10 hover:border-red-400/40 text-slate-300 hover:text-red-200 text-[10px] font-bold flex items-center gap-1 transition">
+            <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
+            <span>Bersihkan</span>
+          </button>
+        </div>
+      `;
+    }
+
     function renderStoryboardOutput(moduleKey) {
       const result = state.results[moduleKey];
       if (state.isGeneratingStoryboard) {
@@ -1214,7 +1358,7 @@ ${cleanedText}`;
           <div class="glass-panel rounded-2xl p-10 text-center space-y-3 min-h-[320px] flex flex-col items-center justify-center">
             <i data-lucide="loader-2" class="w-10 h-10 text-[#C4F82A] animate-spin-fast"></i>
             <h3 class="font-display text-lg font-bold text-white">Gemini sedang meracik Storyboard...</h3>
-            <p class="text-xs text-slate-400 max-w-md">Menyusun Consistency Lock antar scene, Prompt T2I detail, Prompt T2V sinematik, dan Narasi VO.</p>
+            <p class="text-xs text-slate-400 max-w-md">Menyusun Consistency Lock antar scene, Prompt T2I detail, Prompt T2V sinematik (maks. 1000 karakter), dan Narasi VO.</p>
           </div>
         `;
       }
@@ -1223,7 +1367,7 @@ ${cleanedText}`;
           <div class="glass-panel rounded-2xl p-10 text-center space-y-3 min-h-[320px] flex flex-col items-center justify-center">
             <div class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-[#C4F82A]"><i data-lucide="clapperboard" class="w-6 h-6"></i></div>
             <h3 class="font-display text-base font-bold text-white">Siap Menghasilkan Storyboard</h3>
-            <p class="text-xs text-slate-400 max-w-md leading-relaxed">Lengkapi formulir di sebelah kiri lalu klik Generate. Seluruh fitur Storyboard (Prompt T2I/T2V siap salin) dan Voice Studio aktif <strong>Unlimited</strong>.</p>
+            <p class="text-xs text-slate-400 max-w-md leading-relaxed">Lengkapi formulir di sebelah kiri lalu klik Generate. Seluruh fitur Storyboard (Prompt T2I/T2V presisi maks. 1000 karakter siap salin) dan Voice Studio aktif <strong>Unlimited</strong>.</p>
           </div>
         `;
       }
@@ -1270,7 +1414,10 @@ ${cleanedText}`;
                 <div class="flex-1 p-4 space-y-3.5">
                   <div class="p-3 rounded-xl bg-black/45 border border-white/10 space-y-2.5">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                      <span class="text-[10px] font-bold uppercase tracking-widest text-[#C4F82A]">IMAGE PROMPT (T2I)</span>
+                      <div class="flex items-center gap-2">
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-[#C4F82A]">IMAGE PROMPT (T2I)</span>
+                        <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-white/5 text-slate-400">${(sc.t2i_prompt || '').length}/1000</span>
+                      </div>
                       <button data-copy-raw="${escapeHtml(sc.t2i_prompt)}" data-copy-label="Prompt T2I" class="text-[10px] font-bold px-3 py-1 rounded-md btn-neon">Salin T2I</button>
                     </div>
                     <p class="text-[11px] font-mono text-slate-200 leading-relaxed">${escapeHtml(sc.t2i_prompt)}</p>
@@ -1278,8 +1425,11 @@ ${cleanedText}`;
                   </div>
 
                   <div class="p-3 rounded-xl bg-black/45 border border-white/10">
-                    <div class="flex items-center justify-between mb-1.5">
-                      <span class="text-[10px] font-bold uppercase tracking-widest text-purple-300">VIDEO PROMPT (T2V / I2V)</span>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                      <div class="flex items-center gap-2">
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-purple-300">VIDEO PROMPT (T2V / I2V)</span>
+                        <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-white/5 text-slate-400">${(sc.t2v_prompt || '').length}/1000</span>
+                      </div>
                       <button data-copy-raw="${escapeHtml(sc.t2v_prompt)}" data-copy-label="Prompt T2V" class="text-[10px] font-bold px-2.5 py-1 rounded-md bg-white/10 text-slate-200">Salin T2V</button>
                     </div>
                     <p class="text-[11px] font-mono text-slate-300 leading-relaxed">${escapeHtml(sc.t2v_prompt)}</p>
@@ -1320,20 +1470,62 @@ ${cleanedText}`;
 
     function renderModul1Story() {
       const f = state.storyForm;
+      const isMulti = f.characterMode === 'multi';
+      const activeCount = Math.max(1, Math.min(3, Number(f.characterCount) || 1));
+      const activeChars = (f.characters || []).slice(0, activeCount);
+
       return `
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           <div class="lg:col-span-4 glass-panel rounded-2xl p-5 lg:sticky lg:top-4 space-y-3.5">
-            <div><span class="text-[10px] font-bold uppercase tracking-[0.2em] text-purple-400">MODUL 01 • ALL NICHE</span><h2 class="font-display text-xl font-extrabold text-white">Story Engine</h2></div>
-            <div id="dropzone-story-char" class="dropzone-box rounded-xl p-3 text-center cursor-pointer">
-              <input id="input-story-char-img" type="file" accept="image/*" class="hidden" />
-              ${f.characterImage ? `
-                <div class="flex items-center gap-3 text-left">
-                  <img src="${f.characterImage.previewUrl}" class="w-14 h-10 object-cover rounded-lg bg-white" />
-                  <div class="flex-1 min-w-0"><div class="text-xs font-bold text-white truncate">${escapeHtml(f.characterImage.name)}</div><div class="text-[10px] text-[#C4F82A]">🔒 Karakter terkunci</div></div>
-                  <button type="button" id="clear-story-char-img" class="p-1.5 rounded-lg bg-red-500/20 text-red-300"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
-                </div>
-              ` : `<div class="text-[11px] font-semibold text-white">📸 Drag / Upload Sheet Karakter (Opsional)</div><div class="text-[10px] text-slate-400">Mengunci wajah & baju antar scene</div>`}
+            ${renderPanelHeader('MODUL 01 • ALL NICHE', 'text-purple-400', 'Story Engine', 'story')}
+
+            <!-- Pilihan Mode Cerita: Narator Saja vs Pakai Karakter -->
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold text-slate-300">Mode Karakter & Narasi</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" data-story-mode="narrator" class="py-2 rounded-xl text-[11px] font-bold border transition ${!isMulti ? 'bg-[#C4F82A] text-[#06060E] border-[#C4F82A]' : 'bg-black/40 text-slate-300 border-white/15'}">Narator Saja</button>
+                <button type="button" data-story-mode="multi" class="py-2 rounded-xl text-[11px] font-bold border transition ${isMulti ? 'bg-[#C4F82A] text-[#06060E] border-[#C4F82A]' : 'bg-black/40 text-slate-300 border-white/15'}">Pakai Karakter</button>
+              </div>
             </div>
+
+            ${isMulti ? `
+              <div class="space-y-2.5 p-3 rounded-xl bg-black/35 border border-white/10">
+                <div class="flex items-center justify-between gap-2">
+                  <label class="text-[11px] font-bold text-[#C4F82A]">Jumlah Karakter</label>
+                  <select id="story-char-count" class="glass-input rounded-lg px-2.5 py-1.5 text-xs">
+                    ${[1, 2, 3].map(n => `<option value="${n}" ${activeCount === n ? 'selected' : ''}>${n} Karakter</option>`).join('')}
+                  </select>
+                </div>
+
+                ${activeChars.map((c, idx) => `
+                  <div class="p-2.5 rounded-xl bg-black/45 border border-white/10 space-y-2">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-purple-300">Karakter ${idx + 1}</div>
+                    <input data-story-char-name="${idx}" type="text" value="${escapeHtml(c.name)}" placeholder="Nama Karakter ${idx + 1}" class="w-full glass-input rounded-lg px-2.5 py-1.5 text-xs" />
+                    <input data-story-char-desc="${idx}" type="text" value="${escapeHtml(c.desc)}" placeholder="Ciri fisik / baju (opsional)" class="w-full glass-input rounded-lg px-2.5 py-1.5 text-xs" />
+                    <div id="dropzone-story-char-${idx}" class="dropzone-box rounded-lg p-2 text-center cursor-pointer">
+                      <input id="input-story-char-img-${idx}" type="file" accept="image/*" class="hidden" />
+                      ${c.sheetImage ? `
+                        <div class="flex items-center gap-2 text-left">
+                          <img src="${c.sheetImage.previewUrl}" class="w-10 h-8 object-cover rounded bg-white" />
+                          <span class="text-[10px] text-[#C4F82A] flex-1 truncate">${escapeHtml(c.sheetImage.name)}</span>
+                          <button type="button" data-clear-story-char="${idx}" class="p-1 rounded bg-red-500/20 text-red-300"><i data-lucide="x" class="w-3 h-3"></i></button>
+                        </div>
+                      ` : `<div class="text-[10px] text-slate-300">📸 Upload Sheet Karakter ${idx + 1} (Opsional)</div>`}
+                    </div>
+                    <div>
+                      <label class="block text-[10px] text-slate-400 mb-1">Suara Karakter ${idx + 1}</label>
+                      ${renderVoicePicker({ selectId: `story-char-voice-${idx}`, selectedVoice: c.voiceName, compact: true })}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : `
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Suara Narator (Klik ▶ untuk dengar dulu)</label>
+                ${renderVoicePicker({ selectId: 'story-voice', selectedVoice: f.voiceName })}
+              </div>
+            `}
+
             <div><label class="block text-xs font-semibold text-slate-300 mb-1">Niche</label><input id="story-niche" type="text" value="${escapeHtml(f.niche)}" class="w-full glass-input rounded-xl px-3.5 py-2.5 text-xs" /></div>
             <div><label class="block text-xs font-semibold text-slate-300 mb-1">Ide Cerita / Topik</label><textarea id="story-topic" rows="3" placeholder="Tulis ide cerita..." class="w-full glass-input rounded-xl px-3.5 py-2.5 text-xs">${escapeHtml(f.topic)}</textarea></div>
             ${renderVisualStyleSelector('story', f)}
@@ -1341,10 +1533,7 @@ ${cleanedText}`;
               <div><label class="block text-xs font-semibold text-slate-300 mb-1">Jumlah Scene</label><select id="story-scenes" class="w-full glass-input rounded-xl px-3 py-2.5 text-xs">${[3,4,5,6,8,10,12].map(n => `<option value="${n}" ${Number(f.sceneCount)===n?'selected':''}>${n} Scene</option>`).join('')}</select></div>
               <div><label class="block text-xs font-semibold text-slate-300 mb-1">Ukuran</label><select id="story-ratio" class="w-full glass-input rounded-xl px-3 py-2.5 text-xs">${PLATFORMS.map(p => `<option value="${p.id}" ${f.aspectRatio===p.id?'selected':''}>${p.label}</option>`).join('')}</select></div>
             </div>
-            <div class="grid grid-cols-1 gap-3">
-              <div><label class="block text-xs font-semibold text-slate-300 mb-1">Suara Narator (Klik ▶ untuk dengar dulu)</label>${renderVoicePicker({ selectId: 'story-voice', selectedVoice: f.voiceName })}</div>
-              <div><label class="block text-xs font-semibold text-slate-300 mb-1">Gaya Bahasa</label><input id="story-tone" type="text" value="${escapeHtml(f.tone)}" class="w-full glass-input rounded-xl px-3 py-2.5 text-xs" /></div>
-            </div>
+            <div><label class="block text-xs font-semibold text-slate-300 mb-1">Gaya Bahasa</label><input id="story-tone" type="text" value="${escapeHtml(f.tone)}" class="w-full glass-input rounded-xl px-3 py-2.5 text-xs" /></div>
             <button id="btn-gen-story" ${state.isGeneratingStoryboard?'disabled':''} class="w-full btn-neon py-3 rounded-full text-xs uppercase tracking-wider">⚡ Generate Storyboard</button>
           </div>
           <div class="lg:col-span-8">${renderStoryboardOutput('story')}</div>
@@ -1357,7 +1546,7 @@ ${cleanedText}`;
       return `
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           <div class="lg:col-span-4 glass-panel rounded-2xl p-5 lg:sticky lg:top-4 space-y-3.5">
-            <div><span class="text-[10px] font-bold uppercase tracking-[0.2em] text-blue-400">MODUL 02 • AFFILIATE</span><h2 class="font-display text-xl font-extrabold text-white">Affiliate & UGC Studio</h2></div>
+            ${renderPanelHeader('MODUL 02 • AFFILIATE', 'text-blue-400', 'Affiliate & UGC Studio', 'ugc')}
             <div id="dropzone-product" class="dropzone-box rounded-xl p-3 text-center cursor-pointer">
               <input id="input-product-img" type="file" accept="image/*" class="hidden" />
               ${f.productImage ? `<div class="flex items-center gap-3 text-left"><img src="${f.productImage.previewUrl}" class="w-12 h-12 object-cover rounded-lg" /><div class="flex-1 min-w-0"><div class="text-xs font-bold text-white truncate">${escapeHtml(f.productImage.name)}</div><div class="text-[10px] text-[#C4F82A]">Produk terkunci</div></div><button type="button" id="clear-product-img" class="p-1.5 rounded bg-red-500/20 text-red-300"><i data-lucide="x" class="w-3.5 h-3.5"></i></button></div>` : `<div class="text-[11px] font-semibold text-white">📦 Drag / Upload Foto Produk</div>`}
@@ -1396,7 +1585,7 @@ ${cleanedText}`;
       return `
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           <div class="lg:col-span-4 glass-panel rounded-2xl p-5 lg:sticky lg:top-4 space-y-3.5">
-            <div><span class="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-400">MODUL 03 • OBJEK BICARA</span><h2 class="font-display text-xl font-extrabold text-white">Object Talk</h2></div>
+            ${renderPanelHeader('MODUL 03 • OBJEK BICARA', 'text-emerald-400', 'Object Talk', 'object_talk')}
             <div><label class="block text-xs font-semibold text-slate-300 mb-1">Niche</label><input id="obj-niche" type="text" value="${escapeHtml(f.niche)}" class="w-full glass-input rounded-xl px-3.5 py-2.5 text-xs" /></div>
             <div><label class="block text-xs font-semibold text-slate-300 mb-1">Nama Objek / Organ</label><input id="obj-name" type="text" value="${escapeHtml(f.objectName)}" placeholder="Ginjal Manusia, Stetoskop..." class="w-full glass-input rounded-xl px-3.5 py-2.5 text-xs" /></div>
             <div><label class="block text-xs font-semibold text-slate-300 mb-1">Kepribadian</label><input id="obj-personality" type="text" value="${escapeHtml(f.personality)}" class="w-full glass-input rounded-xl px-3.5 py-2.5 text-xs" /></div>
@@ -1419,7 +1608,7 @@ ${cleanedText}`;
       return `
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           <div class="lg:col-span-4 glass-panel rounded-2xl p-5 lg:sticky lg:top-4 space-y-3.5">
-            <div><span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#C4F82A]">MODUL 04 • REALISTIC</span><h2 class="font-display text-xl font-extrabold text-white">Podcast Studio</h2></div>
+            ${renderPanelHeader('MODUL 04 • REALISTIC', 'text-[#C4F82A]', 'Podcast Studio', 'podcast')}
             <div><label class="block text-xs font-semibold text-slate-300 mb-1">Topik Podcast</label><textarea id="pod-topic" rows="2" class="w-full glass-input rounded-xl px-3.5 py-2.5 text-xs">${escapeHtml(f.topic)}</textarea></div>
             <div><label class="block text-xs font-semibold text-slate-300 mb-1">Setting Studio</label><textarea id="pod-setting" rows="2" class="w-full glass-input rounded-xl px-3.5 py-2 text-xs">${escapeHtml(f.studioSetting)}</textarea></div>
             <div class="p-3 rounded-xl bg-black/40 border border-white/10 space-y-2">
@@ -1459,7 +1648,7 @@ ${cleanedText}`;
       return `
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           <div class="lg:col-span-4 glass-panel rounded-2xl p-5 space-y-3.5">
-            <div><span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#C4F82A]">MODUL 05 • MASTER PROMPT</span><h2 class="font-display text-xl font-extrabold text-white">Prompt Sheet Karakter</h2></div>
+            ${renderPanelHeader('MODUL 05 • MASTER PROMPT', 'text-[#C4F82A]', 'Prompt Sheet Karakter', 'char_sheet')}
             <div><label class="block text-xs font-semibold text-slate-300 mb-1">Nama Karakter</label><input id="cs-name" type="text" value="${escapeHtml(f.name)}" placeholder="Ners Raka" class="w-full glass-input rounded-xl px-3.5 py-2.5 text-xs" /></div>
             <div><label class="block text-xs font-semibold text-slate-300 mb-1">Detail Fisik & Pakaian</label><textarea id="cs-desc" rows="4" placeholder="Contoh: Perawat pria Indonesia usia 27 tahun, scrub biru navy, stetoskop di leher, senyum ramah..." class="w-full glass-input rounded-xl px-3.5 py-2.5 text-xs">${escapeHtml(f.description)}</textarea></div>
             ${renderVisualStyleSelector('cs', f)}
@@ -1468,7 +1657,10 @@ ${cleanedText}`;
           <div class="lg:col-span-8 glass-panel rounded-2xl p-5 min-h-[340px] flex flex-col justify-between">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <div>
-                <span class="text-[10px] font-bold uppercase tracking-widest text-purple-300">SIAP SALIN (LANDSCAPE 16:9 • LATAR PUTIH)</span>
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] font-bold uppercase tracking-widest text-purple-300">SIAP SALIN (LANDSCAPE 16:9 • LATAR PUTIH)</span>
+                  ${f.generatedPrompt ? `<span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-white/5 text-slate-400">${f.generatedPrompt.length}/1000</span>` : ''}
+                </div>
                 <h3 class="font-display text-base font-bold text-white">${escapeHtml(f.name || 'Master Prompt Character Sheet')}</h3>
               </div>
               ${f.generatedPrompt ? `
@@ -1494,13 +1686,11 @@ ${cleanedText}`;
           <div class="lg:col-span-5 glass-panel rounded-2xl p-5 space-y-4">
             <div><span class="text-[10px] font-bold uppercase tracking-[0.2em] text-blue-400">MODUL 06 • NATURAL TTS</span><h2 class="font-display text-xl font-extrabold text-white">Voice Studio (Natural Human TTS)</h2></div>
 
-            <!-- Mode Single / Multi -->
             <div class="grid grid-cols-2 gap-2">
               <button type="button" id="vs-mode-single" class="py-2 rounded-xl text-xs font-bold border ${vs.mode==='single'?'bg-[#C4F82A] text-[#06060E] border-[#C4F82A]':'bg-black/40 text-slate-300 border-white/15'}">Single-Speaker</button>
               <button type="button" id="vs-mode-multi" class="py-2 rounded-xl text-xs font-bold border ${vs.mode==='multi'?'bg-[#C4F82A] text-[#06060E] border-[#C4F82A]':'bg-black/40 text-slate-300 border-white/15'}">Multi-Speaker</button>
             </div>
 
-            <!-- Filter Gender Suara -->
             <div>
               <label class="block text-xs font-semibold text-slate-300 mb-1.5">Filter Karakter Suara (Cowok / Cewek)</label>
               <div class="grid grid-cols-3 gap-1.5">
@@ -1510,7 +1700,6 @@ ${cleanedText}`;
               </div>
             </div>
 
-            <!-- Speaker 1 + Play Preview -->
             <div class="p-3 rounded-xl bg-black/40 border border-white/10 space-y-2">
               <div class="text-[10px] font-bold uppercase tracking-widest text-[#C4F82A]">Speaker 1 (Klik ▶ untuk Tes Suara)</div>
               <input id="vs-sp1-name" type="text" value="${escapeHtml(vs.speaker1Name)}" placeholder="Nama Speaker 1" class="w-full glass-input rounded-lg px-2.5 py-2 text-xs" />
@@ -1518,7 +1707,6 @@ ${cleanedText}`;
             </div>
 
             ${vs.mode === 'multi' ? `
-              <!-- Speaker 2 + Play Preview -->
               <div class="p-3 rounded-xl bg-black/40 border border-white/10 space-y-2">
                 <div class="text-[10px] font-bold uppercase tracking-widest text-purple-300">Speaker 2 (Klik ▶ untuk Tes Suara)</div>
                 <input id="vs-sp2-name" type="text" value="${escapeHtml(vs.speaker2Name)}" placeholder="Nama Speaker 2" class="w-full glass-input rounded-lg px-2.5 py-2 text-xs" />
@@ -1526,7 +1714,6 @@ ${cleanedText}`;
               </div>
             ` : ''}
 
-            <!-- Emosi & Tempo Bicara -->
             <div class="grid grid-cols-1 gap-3">
               <div>
                 <label class="block text-xs font-semibold text-slate-300 mb-1">Emosi & Gaya Bicara (Anti-Robot)</label>
@@ -1549,7 +1736,7 @@ ${cleanedText}`;
             <button id="btn-gen-vs" ${vs.isGenerating?'disabled':''} class="w-full btn-neon py-3 rounded-full text-xs uppercase tracking-wider">${vs.isGenerating?'Merender Audio Natural...':'⚡ Generate Voice'}</button>
           </div>
           <div class="lg:col-span-7 glass-panel rounded-2xl p-5 space-y-4">
-            <div class="flex justify-between"><label class="text-xs font-bold text-white uppercase">Naskah Voice Over</label><button id="btn-clear-vs" class="text-[11px] text-slate-400">Bersihkan</button></div>
+            <div class="flex justify-between"><label class="text-xs font-bold text-white uppercase">Naskah Voice Over</label><button id="btn-clear-vs" class="text-[11px] text-slate-400 hover:text-white">Bersihkan</button></div>
             <textarea id="vs-script" rows="10" placeholder="Tips agar makin natural: gunakan tanda koma (,) untuk jeda napas singkat dan titik (...) untuk jeda dramatis." class="w-full glass-input rounded-xl px-4 py-3 text-sm leading-relaxed">${escapeHtml(vs.scriptText)}</textarea>
             <div class="p-4 rounded-2xl bg-black/50 border border-white/10">
               ${vs.audioUrl ? `<div class="flex flex-wrap items-center gap-3"><audio controls src="${vs.audioUrl}" class="flex-1 h-10"></audio><a href="${vs.audioUrl}" download="catatan-ai-voice.wav" class="btn-neon px-4 py-2 rounded-full text-xs">Download WAV</a></div>` : `<p class="text-xs text-slate-400">Audio .WAV akan muncul di sini setelah digenerate.</p>`}
@@ -1591,15 +1778,11 @@ ${cleanedText}`;
       `;
     }
 
-    // =========================================================================
-    // PANEL ADMIN (MANAJEMEN PESERTA & BACKGROUND GLOBAL — TANPA KREDIT/QRIS)
-    // =========================================================================
     function renderAdminPanel() {
       const gs = state.globalSettings;
       return `
         <div class="space-y-6">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <!-- Tambah Peserta -->
             <div class="lg:col-span-5 glass-panel rounded-2xl p-5">
               <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-purple-400">MANAJEMEN AKUN</span>
               <h3 class="font-display text-lg font-extrabold text-white mt-0.5 mb-4">Buat Akun Peserta Baru</h3>
@@ -1617,7 +1800,6 @@ ${cleanedText}`;
               </form>
             </div>
 
-            <!-- Pengaturan Global Studio & Background -->
             <div class="lg:col-span-7 glass-panel rounded-2xl p-5">
               <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#C4F82A]">GLOBAL SETTINGS</span>
               <h3 class="font-display text-lg font-extrabold text-white mt-0.5 mb-4">Identitas Studio & Background Global</h3>
@@ -1652,7 +1834,6 @@ ${cleanedText}`;
             </div>
           </div>
 
-          <!-- Daftar Peserta -->
           <div class="glass-panel rounded-2xl p-5">
             <h3 class="font-display text-base font-bold text-white mb-3">Daftar Peserta Kelas (${state.users.length})</h3>
             ${state.users.length === 0 ? `<p class="text-xs text-slate-400 text-center py-6">Belum ada peserta terdaftar.</p>` : `
@@ -1694,9 +1875,6 @@ ${cleanedText}`;
       `;
     }
 
-    // =========================================================================
-    // 10. HALAMAN LOGIN HYBRID & APP SHELL
-    // =========================================================================
     function renderLoginView() {
       const etalaseUrl = state.globalSettings.etalase_url || 'https://catatanners.vercel.app/';
       return `
@@ -1714,7 +1892,6 @@ ${cleanedText}`;
               </div>
             </div>
 
-            <!-- Switcher Peserta / Admin -->
             <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-black/40 border border-white/10 mb-5">
               <button type="button" data-login-mode="user" class="py-2 rounded-lg text-xs font-bold transition ${state.loginMode === 'user' ? 'bg-[#C4F82A] text-[#06060E]' : 'text-slate-400 hover:text-white'}">Peserta / Kreator</button>
               <button type="button" data-login-mode="admin" class="py-2 rounded-lg text-xs font-bold transition ${state.loginMode === 'admin' ? 'bg-[#C4F82A] text-[#06060E]' : 'text-slate-400 hover:text-white'}">Admin Studio</button>
@@ -1732,7 +1909,6 @@ ${cleanedText}`;
               <button type="submit" class="w-full btn-neon py-3 rounded-full text-sm uppercase tracking-wider mt-2">Masuk Studio</button>
             </form>
 
-            <!-- Tombol Daftar ke Etalase -->
             <div class="mt-5 pt-5 border-t border-white/10 text-center space-y-2">
               <p class="text-xs text-slate-400">Belum punya akun akses studio?</p>
               <a href="${escapeHtml(etalaseUrl)}" target="_blank" rel="noopener" class="w-full py-2.5 px-4 rounded-full bg-purple-600/25 hover:bg-purple-600/40 border border-purple-400/40 text-purple-100 text-xs font-bold flex items-center justify-center gap-2 transition">
@@ -1833,9 +2009,6 @@ ${cleanedText}`;
       `;
     }
 
-    // =========================================================================
-    // 11. RENDER & EVENT BINDINGS
-    // =========================================================================
     function render() {
       document.getElementById('app-shell').innerHTML = state.session ? renderAppShell() : renderLoginView();
       lucide.createIcons();
@@ -1867,7 +2040,6 @@ ${cleanedText}`;
     }
 
     function bindEvents() {
-      // Login Events
       document.querySelectorAll('[data-login-mode]').forEach(btn => { btn.onclick = () => { state.loginMode = btn.dataset.loginMode; render(); }; });
       const loginForm = document.getElementById('login-form');
       if (loginForm) loginForm.onsubmit = handleLogin;
@@ -1879,13 +2051,16 @@ ${cleanedText}`;
       }
       if (!state.session) return;
 
-      // Navigation & Logout
       document.querySelectorAll('[data-nav]').forEach(btn => {
         btn.onclick = () => {
           state.activeTab = btn.dataset.nav;
           render();
         };
       });
+      document.querySelectorAll('[data-reset-panel]').forEach(btn => {
+        btn.onclick = () => resetPanel(btn.dataset.resetPanel);
+      });
+
       const logDesk = document.getElementById('btn-logout-desktop');
       const logMob = document.getElementById('btn-logout-mobile');
       if (logDesk) logDesk.onclick = handleLogout;
@@ -1894,9 +2069,55 @@ ${cleanedText}`;
       // Modul 1 Story
       if (state.activeTab === 'story') {
         bindFormSync('story', state.storyForm);
-        bindDropzone('dropzone-story-char', 'input-story-char-img', 'storyForm', 'characterImage', 'Sheet Karakter');
-        const clr = document.getElementById('clear-story-char-img');
-        if (clr) clr.onclick = (e) => { e.stopPropagation(); state.storyForm.characterImage = null; render(); };
+        document.querySelectorAll('[data-story-mode]').forEach(btn => {
+          btn.onclick = () => { state.storyForm.characterMode = btn.dataset.storyMode; render(); };
+        });
+        const charCountEl = document.getElementById('story-char-count');
+        if (charCountEl) {
+          charCountEl.onchange = (e) => {
+            state.storyForm.characterCount = Number(e.target.value);
+            render();
+          };
+        }
+        document.querySelectorAll('[data-story-char-name]').forEach(inp => {
+          inp.oninput = (e) => { state.storyForm.characters[Number(inp.dataset.storyCharName)].name = e.target.value; };
+        });
+        document.querySelectorAll('[data-story-char-desc]').forEach(inp => {
+          inp.oninput = (e) => { state.storyForm.characters[Number(inp.dataset.storyCharDesc)].desc = e.target.value; };
+        });
+        document.querySelectorAll('[data-clear-story-char]').forEach(btn => {
+          btn.onclick = (e) => {
+            e.stopPropagation();
+            state.storyForm.characters[Number(btn.dataset.clearStoryChar)].sheetImage = null;
+            render();
+          };
+        });
+        if (state.storyForm.characterMode === 'multi') {
+          const count = Math.max(1, Math.min(3, Number(state.storyForm.characterCount) || 1));
+          for (let i = 0; i < count; i++) {
+            const voiceSel = document.getElementById(`story-char-voice-${i}`);
+            if (voiceSel) voiceSel.onchange = (e) => { state.storyForm.characters[i].voiceName = e.target.value; render(); };
+            const box = document.getElementById(`dropzone-story-char-${i}`);
+            const input = document.getElementById(`input-story-char-img-${i}`);
+            if (box && input) {
+              box.onclick = (e) => { if (!e.target.closest('button')) input.click(); };
+              input.onchange = (e) => {
+                if (e.target.files?.[0]) {
+                  compressAndSaveImage(e.target.files[0], (imgObj) => { state.storyForm.characters[i].sheetImage = imgObj; }, `Sheet Karakter ${i + 1}`);
+                }
+              };
+              box.ondragover = (e) => { e.preventDefault(); box.classList.add('dragover'); };
+              box.ondragleave = () => box.classList.remove('dragover');
+              box.ondrop = (e) => {
+                e.preventDefault();
+                box.classList.remove('dragover');
+                if (e.dataTransfer.files?.[0]) {
+                  compressAndSaveImage(e.dataTransfer.files[0], (imgObj) => { state.storyForm.characters[i].sheetImage = imgObj; }, `Sheet Karakter ${i + 1}`);
+                }
+              };
+            }
+          }
+        }
         document.getElementById('story-niche').oninput = (e) => { state.storyForm.niche = e.target.value; };
         document.getElementById('story-topic').oninput = (e) => { state.storyForm.topic = e.target.value; };
         document.getElementById('story-tone').oninput = (e) => { state.storyForm.tone = e.target.value; };
@@ -1983,7 +2204,7 @@ ${cleanedText}`;
         const s2n = document.getElementById('vs-sp2-name'); if (s2n) s2n.oninput = (e) => { state.voiceStudio.speaker2Name = e.target.value; };
         const s2v = document.getElementById('vs-sp2-voice'); if (s2v) s2v.onchange = (e) => { state.voiceStudio.voice2 = e.target.value; render(); };
         document.getElementById('vs-script').oninput = (e) => { state.voiceStudio.scriptText = e.target.value; };
-        document.getElementById('btn-clear-vs').onclick = () => { state.voiceStudio.scriptText = ''; render(); };
+        document.getElementById('btn-clear-vs').onclick = () => { state.voiceStudio.scriptText = ''; state.voiceStudio.audioUrl = null; render(); };
         document.getElementById('btn-gen-vs').onclick = generateVoiceStudioAudio;
       }
 
@@ -2051,7 +2272,6 @@ ${cleanedText}`;
           if (ok) { render(); showToast('Semua pengaturan global tersimpan!'); }
         };
 
-        // Aksi Peserta
         document.querySelectorAll('[data-copy-wa]').forEach(btn => {
           btn.onclick = () => {
             const u = state.users.find(x => x.id === btn.dataset.copyWa);
@@ -2094,7 +2314,7 @@ ${cleanedText}`;
           const res = state.results[m];
           if (!res) return;
           state.voiceStudio.scriptText = res.scenes.map(s => s.narration_vo).join('\n\n');
-          if (m === 'podcast' && res.isMultiSpeaker) {
+          if ((m === 'podcast' || m === 'story') && res.isMultiSpeaker) {
             state.voiceStudio.mode = 'multi';
             state.voiceStudio.speaker1Name = res.hostName;
             state.voiceStudio.speaker2Name = res.guestName;
@@ -2136,6 +2356,7 @@ ${cleanedText}`;
         };
       });
     }
+
     // =========================================================================
     // 12. BOOTSTRAP SESSION
     // =========================================================================
